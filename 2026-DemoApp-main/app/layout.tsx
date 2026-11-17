@@ -40,15 +40,21 @@ export default function RootLayout({
             Home
           </Link>
 
-          <Link href="/search">
+          <Link href="/productsList">
             <span>⌕</span>
-            Search
+            Product List
           </Link>
 
-          <Link href="/profile">
-            <span>○</span>
-            Profile
+          <Link href="/addProduct">
+            <span>+</span>
+            Add Product
           </Link>
+
+          <Link href="/updateProduct">
+            <span>⟳</span>
+            Update Product
+          </Link>
+
 
             <SignInButton />
               <SignUpButton></SignUpButton>
