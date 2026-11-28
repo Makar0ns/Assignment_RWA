@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db, authenticate } from "@/lib/database";
 
-export async function GET(request: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
     await authenticate();
 
@@ -21,13 +21,10 @@ export async function GET(request: NextRequest) {
 
 
     const product = await db.collection("products").create({
-      name,
-      description,
+      name: name,
+      description: description,
       price: price,
     });
-
-
-
 
     // send the OK back to the client with the created product
     return NextResponse.json(product, { status: 201 });

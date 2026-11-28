@@ -164,15 +164,6 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../../app/xx/getData/route.tsx
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/xx/getData">> = Specific
-  const handler = {} as typeof import("../../../app/xx/getData/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
 
 
 

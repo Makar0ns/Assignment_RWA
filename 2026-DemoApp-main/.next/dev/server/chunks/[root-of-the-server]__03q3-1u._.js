@@ -63,14 +63,14 @@ module.exports = mod;
 "use strict";
 
 __turbopack_context__.s([
-    "GET",
-    ()=>GET
+    "POST",
+    ()=>POST
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/server.js [app-route] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$database$2e$tsx__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/database.tsx [app-route] (ecmascript)");
 ;
 ;
-async function GET(request) {
+async function POST(request) {
     try {
         await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$database$2e$tsx__$5b$app$2d$route$5d$__$28$ecmascript$29$__["authenticate"])();
         const { searchParams } = new URL(request.url);
@@ -85,8 +85,8 @@ async function GET(request) {
             });
         }
         const product = await __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$database$2e$tsx__$5b$app$2d$route$5d$__$28$ecmascript$29$__["db"].collection("products").create({
-            name,
-            description,
+            name: name,
+            description: description,
             price: price
         });
         // send the OK back to the client with the created product

@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 
 export default function Home() {
   const [products, setProducts] = useState<any[]>([]);
-  const [updateSelected, setUpdate] = useState(Boolean);
-
+  const [new_name, set_name] =  useState<any>();
+  const [new_desc, set_desc] =  useState<any>();
+  const [new_price, set_price] =  useState<any>();
+  
   const getProducts = async () => {
     const res = await fetch("/api/getAllProducts");
     setProducts(await res.json());
@@ -22,17 +24,23 @@ export default function Home() {
     getProducts();
   };
 
-   const updateProduct = async (id: string, name: string, description: string, price: number) => {
-    await fetch(`/api/updateProduct?id=${id}&name=${name}&description=${description}&price=${price}`, {
-      method: "PATCH",
+  async function updateValues(id: string, name: string, desc: string, price: string){
+      await fetch(`/api/updateProduct?id=${id}&name=${name}&description=${desc}&price=${price}`, {
+      method: "PUT",
     });
 
     getProducts();
+    set_name(null);
+    set_desc(null);
+    set_price(null);
   };
+
+
+
 
   return (
     <section className="page">
-      <h1>Update Products</h1>
+      <h1>Update Products Page</h1>
 
       <div className="card">
         <h2>Update Products</h2>
@@ -46,30 +54,19 @@ export default function Home() {
             </tr>
             {products.map((product) => (
               <tr key={product.id}>
-                {updateSelected ? <td>Update cell</td> : <td>{product.name}</td>}
-                <td>{product.description}</td>
-                <td>{product.price}</td>
+                <td> <input type="text" id="update_name" placeholder="Update ID" defaultValue={product.name} size={10} onChange={e => set_name(e.target.value)}></input></td>
+                <td> <input type="text" id="update_desc" placeholder="Update description" defaultValue={product.description} size={30} onChange={e => set_desc(e.target.value)}></input></td>
+                <td> <input type="text" id="update_price" placeholder="Update price" defaultValue={product.price} size={10} onChange={e => set_price(e.target.value)}></input></td>
                 <td>
                   <button onClick={() => deleteProduct(product.id)}>
                     Delete
                   </button>
                 </td>
                 <td>
-                  <button onClick={() => setUpdate(true)}>
+                  <button onClick={() => updateValues(product.id, new_name ? new_name : product.name, new_desc ? new_desc : product.description, new_price ? new_price : product.price)}>
                     Update
                   </button>
                 </td>
-                {/*
-                updateSelected 
-                  ? 
-                  <td>
-                    <button onClick={() => updateProduct()}>
-                      Submit 
-                    </button>
-                  </td> 
-                  : 
-                  <td></td>
-                */}
               </tr>
             ))}
           </tbody>
