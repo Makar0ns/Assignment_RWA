@@ -1,9 +1,4 @@
 {
-  "/addProduct/page": "app/addProduct/page.js",
-  "/api/addProduct/route": "app/api/addProduct/route.js",
-  "/api/getAllProducts/route": "app/api/getAllProducts/route.js",
-  "/api/updateProduct/route": "app/api/updateProduct/route.js",
-  "/page": "app/page.js",
-  "/productsList/page": "app/productsList/page.js",
-  "/updateProduct/page": "app/updateProduct/page.js"
+  "/api/getRedisData/route": "app/api/getRedisData/route.js",
+  "/page": "app/page.js"
 }

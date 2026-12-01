@@ -1,34 +1,39 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { createClient } from 'redis';
-
 
 export async function GET() {
 
     const client = createClient({
     username: 'default',
-    password: 'dM1lQnVHazwef93jb3Z0kfqGmwdXzddk',
+    password: 'fQJKdUFvUMCYozCM6VTMJuYiOH8aKuE2',
     socket: {
-        host: 'discovery-guide-marmalade-76401.db.redis.io',
-        port: 19547
+        host: 'retroclear-bath-recognizable-38334.db.redis.io',
+        port: 14804
     }
-});
+    });
 
-client.on('error', err => console.log('Redis Client Error', err));
+  client.on('error', err => console.log('Redis Client Error', err));
 
-await client.connect();
+  try {
+    await client.connect();
+    let result = await client.json.get("homeContent");
 
-await client.set('hello', 'Hello from Redis!');
+    if (result === null) {
+      console.log("Home content: cache miss");
+    } else {
+      console.log("Home content: cache hit");
+    }
 
-
-
-const result = await client.get('hello');
-console.log(result)  // >>> bar
-
-
-
-  return NextResponse.json({
-    message: "Hello from Next.js API..." + result,
-  });
+    return NextResponse.json(result);
+  } catch (error) {
+    console.error("Failed to load home content:", error);
+    return NextResponse.json(
+      { error: "Could not load home content" },
+      { status: 500 },
+    );
+  } finally {
+    if (client.isOpen) client.destroy();
+  }
 }
 
 
