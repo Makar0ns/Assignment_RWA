@@ -1,0 +1,116 @@
+UNIT TEST CASE CATALOGUE - 1 December 2026
+PASS = ordinary passing test; XFAIL = expected failure reproducing a known defect.
+
+api.test.ts
+UNIT-001 [PASSED] POST /api/addProduct writes the submitted fields to products and returns 201
+UNIT-002 [PASSED] POST /api/addProduct rejects missing name
+UNIT-003 [PASSED] POST /api/addProduct rejects missing description
+UNIT-004 [PASSED] POST /api/addProduct rejects missing price
+UNIT-005 [PASSED] POST /api/addProduct rejects empty name
+UNIT-006 [PASSED] POST /api/addProduct rejects empty description
+UNIT-007 [PASSED] POST /api/addProduct rejects empty price
+UNIT-008 [PASSED] POST /api/addProduct rejects whitespace-only price
+UNIT-009 [PASSED] POST /api/addProduct preserves text variant 0 at the API boundary
+UNIT-010 [PASSED] POST /api/addProduct preserves text variant 1 at the API boundary
+UNIT-011 [PASSED] POST /api/addProduct preserves text variant 2 at the API boundary
+UNIT-012 [PASSED] POST /api/addProduct preserves text variant 3 at the API boundary
+UNIT-013 [PASSED] POST /api/addProduct preserves text variant 4 at the API boundary
+UNIT-014 [PASSED] POST /api/addProduct preserves text variant 5 at the API boundary
+UNIT-015 [PASSED] POST /api/addProduct preserves text variant 6 at the API boundary
+UNIT-016 [PASSED] POST /api/addProduct returns 500 on authentication failure
+UNIT-017 [PASSED] POST /api/addProduct returns 500 on database failure
+UNIT-018 [XFAIL] POST /api/addProduct KNOWN DEFECT: rejects invalid name value "   "
+UNIT-019 [XFAIL] POST /api/addProduct KNOWN DEFECT: rejects invalid description value "   "
+UNIT-020 [XFAIL] POST /api/addProduct KNOWN DEFECT: rejects invalid price value "free"
+UNIT-021 [XFAIL] POST /api/addProduct KNOWN DEFECT: rejects invalid price value "-10"
+UNIT-022 [PASSED] PUT /api/updateProduct requires an ID: {}
+UNIT-023 [PASSED] PUT /api/updateProduct requires an ID: {"id":""}
+UNIT-024 [PASSED] PUT /api/updateProduct trims text and updates the chosen record
+UNIT-025 [PASSED] PUT /api/updateProduct passes absent optional fields through using existing behaviour
+UNIT-026 [PASSED] PUT /api/updateProduct returns 500 on authentication failure
+UNIT-027 [PASSED] PUT /api/updateProduct returns 500 on database failure
+UNIT-028 [PASSED] DELETE /api/deleteProduct requires an ID: {}
+UNIT-029 [PASSED] DELETE /api/deleteProduct requires an ID: {"id":""}
+UNIT-030 [PASSED] DELETE /api/deleteProduct deletes the chosen record and returns an empty 204
+UNIT-031 [PASSED] DELETE /api/deleteProduct returns 500 on authentication failure
+UNIT-032 [PASSED] DELETE /api/deleteProduct returns 500 on database failure
+UNIT-033 [PASSED] GET /api/getAllProducts returns products including empty results: {"expected":[{"id":"product00000001","name":"Laptop","description":"Portable","price":"899.99"}]}
+UNIT-034 [PASSED] GET /api/getAllProducts returns products including empty results: {"expected":[]}
+UNIT-035 [PASSED] GET /api/getAllProducts returns 500 on authentication failure
+UNIT-036 [PASSED] GET /api/getAllProducts returns 500 on database failure
+
+pages.test.tsx
+UNIT-037 [PASSED] product list renders returned records and prices
+UNIT-038 [PASSED] product list handles an empty array
+UNIT-039 [PASSED] product descriptions are rendered as text, not executable markup
+UNIT-040 [PASSED] network errors propagate to the Next.js error boundary
+UNIT-041 [PASSED] invalid JSON propagates to the Next.js error boundary
+UNIT-042 [XFAIL] KNOWN DEFECT: product list checks HTTP status before accepting JSON
+UNIT-043 [PASSED] single-product placeholder page exists
+UNIT-044 [PASSED] profile page contains its headings and author image
+UNIT-045 [PASSED] logout calls Clerk signOut on mount
+UNIT-046 [PASSED] dashboard welcomes a signed-in user
+UNIT-047 [PASSED] dashboard falls back to Guest when the first name is missing
+UNIT-048 [PASSED] dashboard omits a welcome when no user object is available
+UNIT-049 [PASSED] dashboard redirects an unauthenticated visitor
+UNIT-050 [PASSED] dashboard propagates authentication service failures
+
+add-product.test.tsx
+UNIT-051 [PASSED] add product page exists and exposes three labelled fields and a submit control
+UNIT-052 [PASSED] add product page accepts data into every field
+UNIT-053 [PASSED] add product page submits the data and clears the fields after the request
+UNIT-054 [PASSED] add product page stores text variant 0 in the inputs without executing HTML
+UNIT-055 [PASSED] add product page stores text variant 1 in the inputs without executing HTML
+UNIT-056 [PASSED] add product page stores text variant 2 in the inputs without executing HTML
+UNIT-057 [PASSED] add product page stores text variant 3 in the inputs without executing HTML
+UNIT-058 [PASSED] add product page stores text variant 4 in the inputs without executing HTML
+UNIT-059 [PASSED] add product page stores text variant 5 in the inputs without executing HTML
+UNIT-060 [PASSED] add product page stores text variant 6 in the inputs without executing HTML
+UNIT-061 [XFAIL] add product page KNOWN DEFECT: prevents native form navigation
+UNIT-062 [XFAIL] add product page KNOWN DEFECT: URL-encodes delimiters so text survives submission
+UNIT-063 [XFAIL] add product page KNOWN DEFECT: empty fields prevent submission
+UNIT-064 [XFAIL] add product page KNOWN DEFECT: invalid price "free" prevents submission
+UNIT-065 [XFAIL] add product page KNOWN DEFECT: invalid price "-10" prevents submission
+UNIT-066 [XFAIL] add product page KNOWN DEFECT: an HTTP error keeps entered data and displays an error
+
+update-product.test.tsx
+UNIT-067 [PASSED] loads products into editable rows
+UNIT-068 [PASSED] renders an empty table when there are no products
+UNIT-069 [PASSED] submits changes to all fields and refreshes the product list
+UNIT-070 [PASSED] uses original values when no field has been edited
+UNIT-071 [PASSED] characterises the existing fallback when fields are cleared
+UNIT-072 [PASSED] deletes only the chosen product and reloads the table
+UNIT-073 [XFAIL] KNOWN DEFECT: editing one row must not change another row submission
+UNIT-074 [XFAIL] KNOWN DEFECT: special characters survive an update request
+
+home.test.tsx
+UNIT-075 [PASSED] renders server-fetched homepage content and all seven CDN images
+UNIT-076 [PASSED] logs Redis error events
+UNIT-077 [PASSED] shows a useful message when content is missing and closes the client
+UNIT-078 [PASSED] handles a Redis connect failure
+UNIT-079 [PASSED] handles a Redis read failure
+UNIT-080 [PASSED] handles a Redis construct failure
+UNIT-081 [PASSED] does not destroy an already closed client
+
+database.test.ts
+UNIT-082 [PASSED] database module constructs a PocketBase client
+UNIT-083 [PASSED] authenticates against _superusers using server environment credentials
+UNIT-084 [PASSED] propagates authentication failure to the API handler
+
+layout.test.tsx
+UNIT-085 [PASSED] layout includes children, navigation destinations and auth controls
+
+proxy.test.ts
+UNIT-086 [PASSED] registers Clerk middleware
+UNIT-087 [PASSED] matches application path /
+UNIT-088 [PASSED] matches application path /addProduct
+UNIT-089 [PASSED] matches application path /productsList
+UNIT-090 [PASSED] matches application path /updateProduct
+UNIT-091 [PASSED] matches application path /dashboard
+UNIT-092 [PASSED] matches application path /api/addProduct
+UNIT-093 [PASSED] matches application path /__clerk/session
+UNIT-094 [PASSED] excludes static/internal path /_next/static/chunk.js
+UNIT-095 [PASSED] excludes static/internal path /favicon.ico
+UNIT-096 [PASSED] excludes static/internal path /tux.png
+UNIT-097 [PASSED] excludes static/internal path /styles.css
+UNIT-098 [PASSED] excludes static/internal path /font.woff2

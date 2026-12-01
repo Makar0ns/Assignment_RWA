@@ -1,0 +1,79 @@
+APPLICATION TEST RESULTS - 1 December 2026
+
+Project: Rich Web App/Assignment 1/2026-DemoApp-main
+The test plan was written before the test implementation. Framework: Jest,
+following the user's supplied Generating Unit Tests guide. All new tests live
+under tests/. Application source files were not edited for this testing work.
+
+UNIT, COMPONENT AND API CHECKS
+Command: npm run test:coverage
+8 suites; 98 cases processed successfully by Jest:
+  85 ordinary passing tests
+  13 expected-failure regressions reproducing known defects
+  0 unexpected failures; 0 skipped unit cases
+
+Coverage, including all 15 application source files in app/, lib/ and proxy.ts:
+  Statements: 149/149, 100%
+  Branches:     25/25, 100%
+  Functions:    32/32, 100%
+  Lines:      144/144, 100%
+All four 100% thresholds are enforced by jest.config.mjs.
+
+DATABASE PERSISTENCE CHECKS
+Command: npm run test:integration
+9 tests passed against a disposable PocketBase process using the actual migrations.
+Verified create/read/list/update/delete persistence, text round trips and no write
+for missing required input. No existing records or application credentials used.
+
+LIVE HTTP CHECKS
+Command: TEST_BASE_URL=http://localhost:3000 npm run test:http
+(Use PowerShell syntax in README.txt on Windows.)
+6 tests passed: /, /addProduct, /updateProduct, /productsList, /profile,
+/singleProduct returned HTTP 200 and expected content. The homepage assertion
+also rejects the content-error fallback. No live form submissions were made.
+
+STATIC CHECKS
+TypeScript: tsc --noEmit --incremental false passed.
+Scoped ESLint for new test/config files passed with zero warnings.
+
+KNOWN DEFECTS: DESIRED BEHAVIOUR STILL FAILS (13 CASES)
+1. Add API should reject whitespace-only name.
+2. Add API should reject whitespace-only description.
+3. Add API should reject nonnumeric price (free).
+4. Add API should reject negative price (-10).
+5. Product list should reject unsuccessful HTTP responses before consuming data.
+6. Add form should prevent native browser form submission/navigation.
+7. Add form should encode URL delimiters so values arrive intact.
+8. Add form should block submission with empty fields.
+9. Add form should block nonnumeric price (free).
+10. Add form should block negative price (-10).
+11. Add form should display an HTTP error and preserve entered values.
+12. Editing one product row should not leak values into another row's update.
+13. Update form should encode special characters in submitted values.
+These are marked test.failing, with an explicit reporter. They are not successful
+feature checks. The application was left unchanged so the tests expose its state.
+
+LIMITATIONS
+Coverage measures execution of application TypeScript, not exhaustive correctness.
+CSS, binary/static assets, configuration/generated code, vendors and migration
+scripts are outside unit coverage. Migrations ran in the integration checks.
+Unit mocks do not verify Clerk service behaviour, Redis connectivity, Next.js RSC
+streaming/hydration, CDN performance or browser navigation. Live HTTP checks verify
+status and HTML only. Actual form-to-database browser workflows still need E2E.
+Existing Playwright examples were retained and not counted as app verification.
+
+During dependency installation npm reported 30 dependency vulnerabilities. No
+automatic dependency remediation was performed as part of this test-only task.
+
+FILES
+tests/TEST_PLAN.txt - scope, cases, approach, target and execution plan
+tests/README.txt - instructions and interpretation of known failures
+tests/TEST_CASES.txt - enumerated unit case catalogue and outcomes
+tests/unit/ - eight isolated test files
+tests/integration/ - actual disposable database tests
+tests/http/ - optional guide-style HTTP tests
+tests/coverage/index.html - interactive coverage report
+tests/unit-results.json and tests/http-results.json - generated run evidence
+jest.config.mjs - runner, mocks, coverage scope and thresholds
+package.json / package-lock.json - dependencies and npm commands
+eslint.config.mjs - ignores generated coverage assets

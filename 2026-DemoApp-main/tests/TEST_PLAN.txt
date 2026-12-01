@@ -1,0 +1,72 @@
+APPLICATION TEST PLAN
+Prepared before implementation, 1 December 2026
+
+Source and scope
+The user's assignment requirements govern this work. The supplied document,
+"Generating Unit Tests" (Rich Web Applications, Dr. Kyle Goslin), supplies the
+Jest setup, tests-folder convention, and page/status assertions:
+https://docs.google.com/document/d/e/2PACX-1vRLVbQ4pZ8hKtI_3vFLF00fwOoXB6mUz8pfIGaArKi1dEKMg54oZlpmW2FCbuEuUE-qacWmfEU5bSTf/pub
+Its classroom submission instructions are source context, not instructions to
+submit or upload the user's coursework. No submission is performed.
+
+Approach
+1. Unit/component tests: Jest and React Testing Library; mock Redis, Clerk,
+   PocketBase and fetch. Assert visible output, entered values, requests and
+   failure handling. No application server or real credentials are required.
+2. API unit tests: call the exported handlers with real NextRequest objects;
+   mock the database boundary. Check status, JSON and database method arguments.
+3. Database integration: start a disposable local PocketBase process using the
+   project's real migrations; call actual API handlers and read back records.
+   Never connect to the existing database. Verify create, list, update, delete
+   and text round trips. Temporary credentials and data are generated for tests.
+4. HTTP smoke tests: optional tests matching the guide's live-server approach;
+   check configured URLs for HTTP 200 and expected page text. They are separate
+   from unit coverage and require an explicitly configured running app.
+5. Regression/negative tests: test.failing records known defects against desired
+   behaviour. These are expected failures, not evidence that validation works.
+
+Inventory and cases
+HOME: content success, missing Redis content, connection/read/construction
+errors, error-event logging, cleanup with an open/closed client, seven CDN images.
+ADD: heading and labels; fill all three fields; submit valid values; clear fields;
+short/long/numeric/Unicode/wildcard/punctuation inputs; literal rendering of HTML;
+regressions for URL delimiters, missing validation, price rules, HTTP failures and
+default browser form submission.
+UPDATE: initial product loading, empty list, multiple rows, edit each field;
+unchanged values; delete and refresh; update and refresh; regression for values
+leaking between rows and URL delimiters. Empty-input fallback is characterised.
+LIST: populated/empty server response, request address, escaped descriptions,
+network and JSON failures; regression for HTTP errors treated as valid data.
+STATIC: profile headings/image, single-product placeholder, logout signOut effect.
+DASHBOARD: signed-in user, Guest fallback, missing user, redirect when signed out.
+LAYOUT/PROXY: navigation destinations, children, auth controls, metadata, Clerk
+middleware registration and matching of page/API/static paths.
+API ADD: required fields individually missing/empty; whitespace price; valid text
+variants; exact database write and 201; database/auth failure and 500; regressions
+for whitespace-only name/description and nonnumeric/negative prices.
+API UPDATE: missing/empty ID, trim text, absent optional values, successful write,
+auth/database failure. API DELETE: missing ID, 204, auth/database failure.
+API LIST: sorted results, empty results, auth/database failure.
+DATABASE MODULE: PocketBase URL configuration, superuser authentication, failures.
+PERSISTENCE: actual record exists after create; edits persist; deletion removes it;
+text variants survive real storage and URL encoding; missing field creates no row.
+
+Coverage and completion
+Measure all application TS/TSX under app/, lib/ and proxy.ts, including files that
+tests do not import. Target 100% statements, branches, functions and lines. Report
+the measured result, not a claim of exhaustive correctness. Config/generated files,
+CSS, binary assets, vendor code and PocketBase migration scripts are outside unit
+coverage; real migrations are exercised by the isolated integration suite.
+Async Server Component functions are awaited and their returned JSX is rendered
+in unit tests. This tests application logic, not the Next.js RSC protocol, streaming,
+hydration, real authentication, CDN delivery or browser navigation. Those need E2E.
+
+Execution and evidence
+npm test                    isolated unit/component/API tests
+npm run test:coverage       unit tests and enforced application coverage
+npm run test:integration    disposable PocketBase integration tests
+npm run test:http           opt-in live HTTP tests; set TEST_BASE_URL first
+npm run test:watch          interactive unit test development
+Existing Playwright examples are retained and are not counted as app verification.
+Capture terminal output and inspect tests/coverage/index.html for coursework evidence.
+Record known defects, expected failures, unrun checks and limitations in RESULTS.txt.

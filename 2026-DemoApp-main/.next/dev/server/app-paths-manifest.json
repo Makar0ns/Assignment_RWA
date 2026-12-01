@@ -1,5 +1,7 @@
 {
+  "/addProduct/page": "app/addProduct/page.js",
   "/api/getAllProducts/route": "app/api/getAllProducts/route.js",
   "/page": "app/page.js",
-  "/productsList/page": "app/productsList/page.js"
+  "/productsList/page": "app/productsList/page.js",
+  "/updateProduct/page": "app/updateProduct/page.js"
 }
