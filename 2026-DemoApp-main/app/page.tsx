@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from 'next/image';
+
 
 type HomeContent = {
-  title: string;
-  introduction: string;
-  heading: string;
-  features: string;
-  navigation: string;
+  title: "",
+  introduction: "";
+  heading: "";
+  features: "";
+  navigation: "";
 };
 
 // app/page.tsx
@@ -45,11 +47,17 @@ export default function Home() {
         <p>
           {content.features}
         </p>
-        <p>
+        <p style={{marginBottom: "30px"}}>
           {content.navigation}
         </p>
 
-
+        <Image
+            src="https://storage-b00175963.b-cdn.net/laptop.jpg"
+            width={300}
+            height={200}
+            alt="Picture of a laptop"
+            style={{ display: "block", margin: " auto"}}
+        />
       </div>
     </section>
   );

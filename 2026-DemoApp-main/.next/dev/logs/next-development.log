@@ -1,37 +1,10 @@
-{"timestamp":"00:00:01.038","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
-{"timestamp":"00:00:01.038","source":"Server","level":"LOG","message":"  · serverActions"}
-{"timestamp":"00:00:01.038","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:01.153","source":"Server","level":"LOG","message":"Attention: Clerk collects telemetry data from its SDKs when connected to development instances."}
-{"timestamp":"00:00:01.155","source":"Server","level":"LOG","message":"The data collected is used to inform Clerk's product roadmap."}
-{"timestamp":"00:00:01.155","source":"Server","level":"LOG","message":"To learn more, including how to opt-out from the telemetry program, visit: https://clerk.com/docs/telemetry."}
-{"timestamp":"00:00:01.156","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:01.511","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:01.970","source":"Browser","level":"WARN","message":"Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview"}
-{"timestamp":"00:00:01.974","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mClerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview\\u001b[39m\" \"\\u001b[2m(https://touching-kit-4054.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js:40:1032)\\u001b[22m\""}
-{"timestamp":"00:00:02.128","source":"Server","level":"ERROR","message":"Failed to load home content: Error: WRONGTYPE Operation against a key holding the wrong kind of value"}
-{"timestamp":"00:00:02.515","source":"Server","level":"ERROR","message":"Failed to load home content: Error: WRONGTYPE Operation against a key holding the wrong kind of value"}
-{"timestamp":"00:00:04.021","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:04.251","source":"Browser","level":"WARN","message":"Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview"}
-{"timestamp":"00:00:04.251","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mClerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview\\u001b[39m\" \"\\u001b[2m(https://touching-kit-4054.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js:40:1032)\\u001b[22m\""}
-{"timestamp":"00:00:04.431","source":"Server","level":"ERROR","message":"Failed to load home content: Error: WRONGTYPE Operation against a key holding the wrong kind of value"}
-{"timestamp":"00:00:04.822","source":"Server","level":"ERROR","message":"Failed to load home content: Error: WRONGTYPE Operation against a key holding the wrong kind of value"}
-{"timestamp":"00:06:15.836","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:06:15.978","source":"Browser","level":"WARN","message":"Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview"}
-{"timestamp":"00:06:15.978","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mClerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview\\u001b[39m\" \"\\u001b[2m(https://touching-kit-4054.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js:40:1032)\\u001b[22m\""}
-{"timestamp":"00:06:16.317","source":"Server","level":"LOG","message":"Home content: cache hit"}
-{"timestamp":"00:06:16.721","source":"Server","level":"LOG","message":"Home content: cache hit"}
-{"timestamp":"00:06:21.939","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:06:22.166","source":"Browser","level":"WARN","message":"Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview"}
-{"timestamp":"00:06:22.166","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mClerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview\\u001b[39m\" \"\\u001b[2m(https://touching-kit-4054.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js:40:1032)\\u001b[22m\""}
-{"timestamp":"00:06:22.398","source":"Server","level":"LOG","message":"Home content: cache hit"}
-{"timestamp":"00:06:22.796","source":"Server","level":"LOG","message":"Home content: cache hit"}
-{"timestamp":"00:06:24.290","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:06:24.510","source":"Browser","level":"WARN","message":"Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview"}
-{"timestamp":"00:06:24.511","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mClerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview\\u001b[39m\" \"\\u001b[2m(https://touching-kit-4054.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js:40:1032)\\u001b[22m\""}
-{"timestamp":"00:06:24.709","source":"Server","level":"LOG","message":"Home content: cache hit"}
-{"timestamp":"00:06:25.108","source":"Server","level":"LOG","message":"Home content: cache hit"}
-{"timestamp":"00:06:28.402","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:06:28.625","source":"Browser","level":"WARN","message":"Clerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview"}
-{"timestamp":"00:06:28.626","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mClerk: Clerk has been loaded with development keys. Development instances have strict usage limits and should not be used when deploying your application to production. Learn more: https://clerk.com/docs/deployments/overview\\u001b[39m\" \"\\u001b[2m(https://touching-kit-4054.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js:40:1032)\\u001b[22m\""}
-{"timestamp":"00:06:28.847","source":"Server","level":"LOG","message":"Home content: cache hit"}
-{"timestamp":"00:06:29.243","source":"Server","level":"LOG","message":"Home content: cache hit"}
+{"timestamp":"00:00:01.104","source":"Server","level":"LOG","message":"- Experiments (use with caution):"}
+{"timestamp":"00:00:01.104","source":"Server","level":"LOG","message":"  · serverActions"}
+{"timestamp":"00:00:01.104","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.268","source":"Server","level":"LOG","message":"Attention: Clerk collects telemetry data from its SDKs when connected to development instances."}
+{"timestamp":"00:00:01.270","source":"Server","level":"LOG","message":"The data collected is used to inform Clerk's product roadmap."}
+{"timestamp":"00:00:01.271","source":"Server","level":"LOG","message":"To learn more, including how to opt-out from the telemetry program, visit: https://clerk.com/docs/telemetry."}
+{"timestamp":"00:00:01.271","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:01.642","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:02.205","source":"Server","level":"LOG","message":"Home content: cache hit"}
+{"timestamp":"00:00:02.618","source":"Server","level":"LOG","message":"Home content: cache hit"}
