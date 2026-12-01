@@ -146,15 +146,6 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../../app/api/getRedisData/route.tsx
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/getRedisData">> = Specific
-  const handler = {} as typeof import("../../../app/api/getRedisData/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
 // Validate ../../../app/api/updateProduct/route.tsx
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/updateProduct">> = Specific

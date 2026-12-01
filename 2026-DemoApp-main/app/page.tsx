@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { createClient } from "redis";
 import Image from 'next/image';
 
 
@@ -12,27 +10,40 @@ type HomeContent = {
   navigation: "";
 };
 
+async function getHomeContent(): Promise<HomeContent> {
+  const redisUrl = process.env.REDIS_URL;
+
+  const client = createClient({ url: redisUrl });
+  client.on("error", (error) => {
+    console.error("Redis connection error:", error);
+  });
+
+  try {
+    await client.connect();
+    const content = await client.json.get("homeContent");
+
+    if (!content) 
+      throw new Error("Home content was not found");
+    else
+      console.log("Cache accessed");
+
+    return content as HomeContent;
+  } 
+  finally {
+    if (client.isOpen) client.destroy();
+  }
+}
+
 // app/page.tsx
-export default function Home() {
-  const [content, setContent] = useState<HomeContent | null>(null);
-  const [error, setError] = useState("");
+export default async function Home() {
+  let content: HomeContent;
 
-  async function getContent(){
-      try {
-        const response = await fetch("/api/getRedisData");
-        if (!response.ok) throw new Error("Could not load home content");
-        setContent(await response.json());
-      } catch {
-        setError("Could not load home content. Please try again.");
-      }
-  };
-
-  useEffect(() => {
-    getContent();
-  }, []);
-
-  if (error) return <p>{error}</p>;
-  if (!content) return <p>Loading...</p>;
+  try {
+    content = await getHomeContent();
+  } catch (error) {
+    console.error("Failed to load home content:", error);
+    return <p>Could not load home content. Please try again.</p>;
+  }
 
   return (
     <section className="page">
@@ -57,7 +68,56 @@ export default function Home() {
             height={200}
             alt="Picture of a laptop"
             style={{ display: "block", margin: " auto"}}
-        />
+        /><br></br>
+
+        <Image
+            src="https://storage-b00175963.b-cdn.net/laptop_1.jpg"
+            width={300}
+            height={200}
+            alt="Picture of laptops"
+            style={{ display: "block", margin: " auto"}}
+        /><br></br>
+
+        <Image
+            src="https://storage-b00175963.b-cdn.net/laptop_2.jpg"
+            width={300}
+            height={200}
+            alt="Picture of a laptop"
+            style={{ display: "block", margin: " auto"}}
+        /><br></br>
+
+        <Image
+            src="https://storage-b00175963.b-cdn.net/laptop_3.jpg"
+            width={300}
+            height={200}
+            alt="Picture of a laptop"
+            style={{ display: "block", margin: " auto"}}
+        /><br></br>
+
+        <Image
+            src="https://storage-b00175963.b-cdn.net/laptop_4.jpg"
+            width={300}
+            height={200}
+            alt="Picture of a laptop"
+            style={{ display: "block", margin: " auto"}}
+        /><br></br>
+
+         <Image
+            src="https://storage-b00175963.b-cdn.net/laptop_5.jpg"
+            width={300}
+            height={200}
+            alt="Picture of a laptop"
+            style={{ display: "block", margin: " auto"}}
+        /><br></br>
+
+
+         <Image
+            src="https://storage-b00175963.b-cdn.net/laptop_6.jpg"
+            width={300}
+            height={200}
+            alt="Picture of a laptop"
+            style={{ display: "block", margin: " auto"}}
+        /><br></br>
       </div>
     </section>
   );
